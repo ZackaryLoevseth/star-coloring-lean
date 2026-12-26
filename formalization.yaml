@@ -12,8 +12,8 @@ project:
     star coloring with five colors. The bound comes from a structure theorem, which is also proved. For
     every finite graph G without T there is a graph Q on the same vertices that contains G and joins only
     vertices at distance one or two in G. For every path x y z w in G, xz or yw is an edge of Q, and every
-    nonempty set of vertices contains a vertex with at most five Q-neighbors in the set. These are
-    Theorem 1 and Corollary 2 of the paper with the title of this project.
+    nonempty set W of vertices contains a vertex with at most five Q-neighbors in W. These are
+    Theorem 1 and Corollary 2 of the paper https://hexagonmath.org/2612.08752.
   authors:
     - "Zackary Loevseth"
   responsible_maintainers:
@@ -28,9 +28,9 @@ sources:
   - title: "Star coloring graphs without the smallest two-branched tree"
     authors:
       - "Zackary Loevseth"
-    id: "https://github.com/ZackaryLoevseth/star-coloring-lean"
+    id: "https://hexagonmath.org/2612.08752"
     type: paper
-    location: "December 2026, not public yet"
+    location: "Hexagon 2612.08752, version 1, December 2026"
     relationship: formalizes
     note: >-
       The statements have the numbers of version 1. The paper is not peer reviewed.
@@ -111,9 +111,11 @@ fidelity:
     (1) The tree is given on the vertices 0 to 6, with the path 0, 1, 2 and the leaves 3 and 4 at 0 and 5
     and 6 at 2. (2) The paper writes the bound as an inequality for the star choice number. The Lean
     statement says directly that a star coloring exists for every assignment of lists with at least six
-    colors, and the star choice number is not defined. The colors may come from any type. (3) That six is
+    colors, and the star choice number is not defined. The lists are finite sets of colors from one common
+    type, which can be any type with decidable equality. Classically every type has it. (3) That six is
     best possible is stated for one fixed set of five colors on the complete graph on six vertices. This
-    is the case of equal lists of five colors, so its star choice number is at least six. (4) A path on four
+    is the case of equal lists of five colors, so its star choice number is at least six. This last step is not a
+    separate Lean theorem, and Corollary 2 is split into the bound and this example. (4) A path on four
     vertices is given by its three edges and the conditions that the vertices which are not consecutive
     are different. (5) "At distance one or two" is stated as "adjacent, or with a common neighbor".
     (6) The vertex set is any finite type, which may be empty. No other difference is known.
@@ -124,7 +126,9 @@ review:
     - "Claude (Anthropic)"
     - "Gemini (Google)"
   notes: >-
-    Claude compared the Lean statements and this description with the paper. An outside check is under way.
+    Claude and Gemini compared the Lean statements and this description with the results of the paper.
+    The copy that Gemini was given had two deliberate errors, and it found both. No person has compared
+    the Lean code with the paper line by line.
 
 alignment:
   namespace: "StarSix"
@@ -138,7 +142,7 @@ alignment:
       lean: "StarSix.corollary_two"
       module: "Solution"
       status: "proved"
-      note: "Stated as the existence of a star coloring from any lists of at least six colors."
+      note: "Stated as the existence of a star coloring from any lists of at least six colors, given as finite sets."
     - source: "Corollary 2, six is best possible"
       lean: "StarSix.corollary_two_sharp"
       module: "Solution"

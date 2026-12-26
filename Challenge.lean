@@ -6,7 +6,7 @@ public import Mathlib.Data.Fintype.EquivFin
 /-!
 # Star coloring graphs without the smallest two-branched tree
 
-Statements of the paper with this title (Z. Loevseth, 2026) and all definitions that they need. `Solution.lean` proves them.
+Statements of the paper with this title (Z. Loevseth, 2026, https://hexagonmath.org/2612.08752) and all definitions that they need. `Solution.lean` proves them.
 
 **The objects.** `tree` is the tree with seven vertices that is a path on three vertices with two further leaves at each end.
 A graph `G` with `tree.Free G` has no subgraph isomorphic to it, induced or not. This is `SimpleGraph.Free` in Mathlib. A star

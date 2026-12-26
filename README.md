@@ -1,6 +1,6 @@
 # Lean proof for "Star coloring graphs without the smallest two-branched tree"
 
-Paper: Zackary Loevseth, *Star coloring graphs without the smallest two-branched tree*, December 2026, not public yet.
+Paper: Zackary Loevseth, *Star coloring graphs without the smallest two-branched tree*, [hexagon:2612.08752](https://hexagonmath.org/2612.08752).
 
 Lean 4 with Mathlib (both v4.37.0-rc1). No `sorry`, no extra hypothesis. The only axioms are Lean's three standard ones (`propext`, `Classical.choice`, `Quot.sound`).
 
