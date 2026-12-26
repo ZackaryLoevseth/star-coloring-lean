@@ -1,1 +1,3 @@
-import StarSix.Agree
+module
+
+public import StarSix.Agree

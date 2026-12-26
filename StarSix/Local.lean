@@ -1,6 +1,10 @@
-import StarSix.Greedy
+module
+
+public import StarSix.Greedy
 
 /-! # The protected neighbors in one component of the high vertices -/
+
+@[expose] public section
 
 namespace StarSix
 open Finset Classical

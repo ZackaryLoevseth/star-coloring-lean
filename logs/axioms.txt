@@ -1,24 +1,24 @@
-def StarSix.tree : SimpleGraph (Fin 7) :=
+@[expose] def StarSix.tree : SimpleGraph (Fin 7) :=
 SimpleGraph.fromEdgeSet {s(0, 1), s(1, 2), s(0, 3), s(0, 4), s(2, 5), s(2, 6)}
-def StarSix.IsStarColoring.{u_1, u_2} : {V : Type u_1} →
+@[expose] def StarSix.IsStarColoring.{u_1, u_2} : {V : Type u_1} →
   {C : Type u_2} → [DecidableEq C] → SimpleGraph V → (V → C) → Prop :=
 fun {V} {C} [DecidableEq C] G φ =>
   (∀ (u v : V), G.Adj u v → φ u ≠ φ v) ∧
     ∀ (x y z w : V), G.Adj x y → G.Adj y z → G.Adj z w → x ≠ z → x ≠ w → y ≠ w → 3 ≤ {φ x, φ y, φ z, φ w}.card
-@StarSix.auxiliary_graph : ∀ {V : Type u_1} [Fintype V] {G : SimpleGraph V},
+@StarSix.theorem_one : ∀ {V : Type u_1} [Finite V] (G : SimpleGraph V),
   StarSix.tree.Free G →
     ∃ Q,
       G ≤ Q ∧
         (∀ (u v : V), Q.Adj u v → G.Adj u v ∨ ∃ m, G.Adj u m ∧ G.Adj m v) ∧
           (∀ (x y z w : V), G.Adj x y → G.Adj y z → G.Adj z w → x ≠ z → x ≠ w → y ≠ w → Q.Adj x z ∨ Q.Adj y w) ∧
-            ∀ (W : Finset V), W.Nonempty → ∃ v ∈ W, (Finset.filter (Q.Adj v) W).card ≤ 5
-'StarSix.auxiliary_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
-@StarSix.star_list_coloring : ∀ {V : Type u_1} [Fintype V] {G : SimpleGraph V} {C : Type u_2} [inst : DecidableEq C],
+            ∀ (W : Finset V), W.Nonempty → ∃ v ∈ W, {u ∈ W | Q.Adj v u}.card ≤ 5
+'StarSix.theorem_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@StarSix.corollary_two : ∀ {V : Type u_1} {C : Type u_2} [Finite V] [inst : DecidableEq C] (G : SimpleGraph V),
   StarSix.tree.Free G →
     ∀ (L : V → Finset C), (∀ (v : V), 6 ≤ (L v).card) → ∃ φ, (∀ (v : V), φ v ∈ L v) ∧ StarSix.IsStarColoring G φ
-'StarSix.star_list_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
-StarSix.six_sharp : StarSix.tree.Free ⊤ ∧ ¬∃ φ, StarSix.IsStarColoring ⊤ φ
-'StarSix.six_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarSix.corollary_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+StarSix.corollary_two_sharp : StarSix.tree.Free ⊤ ∧ ¬∃ φ, StarSix.IsStarColoring ⊤ φ
+'StarSix.corollary_two_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
 Outside.theorem_1 : Outside.Theorem_1
 'Outside.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 Outside.theorem_2 : Outside.Theorem_2

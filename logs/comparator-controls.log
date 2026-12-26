@@ -1,0 +1,10 @@
+Theorem 1 with four neighbors -> exit 1: error: Challenge and solution theorem statement do not match: 'StarSix.theorem_one' 
+Theorem 1 without the condition on distance -> exit 1: error: Challenge and solution theorem statement do not match: 'StarSix.theorem_one' 
+Corollary 2 with lists of five -> exit 1: error: Challenge and solution theorem statement do not match: 'StarSix.corollary_two' 
+Corollary 2 without the condition on G -> exit 1: error: Challenge and solution theorem statement do not match: 'StarSix.corollary_two' 
+sharpness with four colors -> exit 1: error: Challenge and solution theorem statement do not match: 'StarSix.corollary_two_sharp' 
+definition: the tree with one leaf less -> exit 1: error: Const does not match between challenge and target 'StarSix.tree' 
+definition: two colors allowed on a path -> exit 1: error: Const does not match between challenge and target 'StarSix.IsStarColoring' 
+only a comment changed -> exit 0: Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay! 

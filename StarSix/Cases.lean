@@ -1,6 +1,10 @@
-import StarSix.Local
+module
+
+public import StarSix.Local
 
 /-! # Components with a vertex of degree four, or of degree at least five -/
+
+@[expose] public section
 
 namespace StarSix
 open Finset Classical

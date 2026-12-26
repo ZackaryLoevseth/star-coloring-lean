@@ -1,3 +1,0 @@
-Control: Outside.theorem_2 was given the statement of Outside.theorem_1. nanoda must refuse it.
-thread 'thread_1' (26208) panicked at src/tc.rs:1006:71:
-assertion failed: self.def_eq(u, v)

@@ -1,21 +1,14 @@
-Sat Dec 26 09:19:13 UTC 2026
-Lean 4.37.0-rc1, Mathlib v4.37.0-rc1, empty output folder
-== StarSix/Defs.lean
-exit 0, 1 s
-== StarSix/Nbh.lean
-exit 0, 3 s
-== StarSix/Greedy.lean
-exit 0, 3 s
-== StarSix/Local.lean
-exit 0, 1 s
-== StarSix/Cases.lean
-exit 0, 1 s
-== StarSix/Main.lean
-'StarSix.auxiliary_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StarSix.star_list_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
-'StarSix.six_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
-exit 0, 1 s
-== StarSix/Agree.lean
-'Outside.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Outside.theorem_2' depends on axioms: [propext, Classical.choice, Quot.sound]
-exit 0, 1 s
+⚠ [2321/2343] Built Challenge (597ms)
+warning: Challenge.lean:41:8: declaration uses `sorry`
+warning: Challenge.lean:50:8: declaration uses `sorry`
+warning: Challenge.lean:57:8: declaration uses `sorry`
+✔ [2324/2343] Built StarSix.Defs (758ms)
+✔ [2326/2343] Built StarSix.Nbh (5.6s)
+✔ [2328/2343] Built StarSix.Greedy (3.0s)
+✔ [2330/2343] Built StarSix.Local (1.5s)
+✔ [2332/2343] Built StarSix.Cases (1.5s)
+✔ [2334/2343] Built StarSix.Main (1.3s)
+✔ [2336/2343] Built StarSix.Agree (2.3s)
+✔ [2338/2343] Built StarSix (556ms)
+✔ [2341/2343] Built Solution (688ms)
+Build completed successfully (2343 jobs).
