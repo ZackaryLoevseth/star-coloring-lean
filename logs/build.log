@@ -1,0 +1,21 @@
+Sat Dec 26 09:19:13 UTC 2026
+Lean 4.37.0-rc1, Mathlib v4.37.0-rc1, empty output folder
+== StarSix/Defs.lean
+exit 0, 1 s
+== StarSix/Nbh.lean
+exit 0, 3 s
+== StarSix/Greedy.lean
+exit 0, 3 s
+== StarSix/Local.lean
+exit 0, 1 s
+== StarSix/Cases.lean
+exit 0, 1 s
+== StarSix/Main.lean
+'StarSix.auxiliary_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarSix.star_list_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StarSix.six_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0, 1 s
+== StarSix/Agree.lean
+'Outside.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Outside.theorem_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0, 1 s

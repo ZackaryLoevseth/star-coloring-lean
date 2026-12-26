@@ -1,0 +1,76 @@
+theorem StarSix.star_list_coloring.{u_1 u_2} :
+  forall {V : Type u_1} [inst._@.StarSix.Main.2363414275._hygCtx._hyg.3 : Fintype V]
+    {G : SimpleGraph V} {C : Type u_2}
+    [inst._@.StarSix.Main.2363414275._hygCtx._hyg.9 : DecidableEq C],
+  SimpleGraph.Free StarSix.tree G → (forall (L : V → Finset C),
+  (forall (v : V), LE.le (OfNat.ofNat 6) (Finset.card (L v))) → Exists
+    (fun (φ : V → C) =>
+    And (forall (v : V), Membership.mem (L v) (φ v)) (StarSix.IsStarColoring G φ))) :=
+  _
+
+theorem StarSix.auxiliary_graph.{u_1} :
+  forall {V : Type u_1} [inst._@.StarSix.Main.1685215940._hygCtx._hyg.3 : Fintype V]
+    {G : SimpleGraph V},
+  SimpleGraph.Free StarSix.tree G → Exists
+    (fun (Q : SimpleGraph V) =>
+    And (LE.le G Q)
+      (And
+        (forall (u v : V),
+        SimpleGraph.Adj Q u v → Or (SimpleGraph.Adj G u v)
+          (Exists (fun (m : V) => And (SimpleGraph.Adj G u m) (SimpleGraph.Adj G m v))))
+        (And
+          (forall (x y z w : V),
+          SimpleGraph.Adj G x y → SimpleGraph.Adj G y z → SimpleGraph.Adj G z w → Ne x z →
+          Ne x w → Ne y w → Or (SimpleGraph.Adj Q x z) (SimpleGraph.Adj Q y w))
+          (forall (W : Finset V),
+          Finset.Nonempty W → Exists
+            (fun (v : V) =>
+            And (Membership.mem W v)
+              (LE.le (Finset.card (Finset.filter (SimpleGraph.Adj Q v) W)) (OfNat.ofNat 5))))))) :=
+  _
+
+theorem StarSix.six_sharp :
+  And (SimpleGraph.Free StarSix.tree Top.top)
+    (Not
+      (Exists
+        (fun (φ : Fin (OfNat.ofNat 6) → Fin (OfNat.ofNat 5)) =>
+        StarSix.IsStarColoring Top.top φ))) :=
+  _
+
+def StarSix.IsStarColoring.{u_1 u_2} :
+  forall {V : Type u_1} {C : Type u_2}
+    [inst._@.StarSix.Defs.2751263820._hygCtx._hyg.4 : DecidableEq C],
+  SimpleGraph V → (V → C) → Prop :=
+  fun {V : Type u_1} {C : Type u_2} [inst._@.StarSix.Defs.2751263820._hygCtx._hyg.4 : DecidableEq C]
+    (G : SimpleGraph V) (φ : V → C) =>
+  And (forall (u v : V), SimpleGraph.Adj G u v → Ne (φ u) (φ v))
+    (forall (x y z w : V),
+    SimpleGraph.Adj G x y → SimpleGraph.Adj G y z → SimpleGraph.Adj G z w → Ne x z → Ne x
+        w →
+    Ne y w → LE.le (OfNat.ofNat 3)
+      (Finset.card
+        (Insert.insert (φ x)
+          (Insert.insert (φ y) (Insert.insert (φ z) (Singleton.singleton (φ w)))))))
+
+def StarSix.tree :
+  SimpleGraph (Fin (OfNat.ofNat 7)) :=
+  SimpleGraph.fromEdgeSet
+    (Insert.insert (Sym2.mk (OfNat.ofNat 0) (OfNat.ofNat 1))
+      (Insert.insert (Sym2.mk (OfNat.ofNat 1) (OfNat.ofNat 2))
+        (Insert.insert (Sym2.mk (OfNat.ofNat 0) (OfNat.ofNat 3))
+          (Insert.insert (Sym2.mk (OfNat.ofNat 0) (OfNat.ofNat 4))
+            (Insert.insert (Sym2.mk (OfNat.ofNat 2) (OfNat.ofNat 5))
+              (Singleton.singleton (Sym2.mk (OfNat.ofNat 2) (OfNat.ofNat 6))))))))
+
+theorem Outside.theorem_1 : Outside.Theorem_1 := _
+
+theorem Outside.theorem_2 : Outside.Theorem_2 := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 7271 declarations with no errors
