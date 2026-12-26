@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Star coloring graphs without the smallest two-branched tree"
+  description: >-
+    A star coloring of a graph is a proper coloring in which every path on four vertices receives at
+    least three colors. Let T be the tree with seven vertices that consists of a path on three vertices
+    and two further leaves at each of its ends. This project proves that every finite graph without a
+    subgraph isomorphic to T, induced or not, has a star coloring from any lists of at least six colors.
+    Six is best possible, since the complete graph on six vertices has no subgraph isomorphic to T and no
+    star coloring with five colors. The bound comes from a structure theorem, which is also proved. For
+    every finite graph G without T there is a graph Q on the same vertices that contains G and joins only
+    vertices at distance one or two in G. For every path x y z w in G, xz or yw is an edge of Q, and every
+    nonempty set of vertices contains a vertex with at most five Q-neighbors in the set. These are
+    Theorem 1 and Corollary 2 of the paper with the title of this project.
+  authors:
+    - "Zackary Loevseth"
+  responsible_maintainers:
+    - "Zackary Loevseth"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C15, 05C35, 05C05]
+
+sources:
+  - title: "Star coloring graphs without the smallest two-branched tree"
+    authors:
+      - "Zackary Loevseth"
+    id: "https://github.com/ZackaryLoevseth/star-coloring-lean"
+    type: paper
+    location: "December 2026, not public yet"
+    relationship: formalizes
+    note: >-
+      The statements have the numbers of version 1. The paper is not peer reviewed.
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+  - title: "Forbidden subgraphs for bounded H-avoiding chromatic numbers"
+    authors:
+      - "Boram Park"
+      - "Yoshio Sano"
+    id: "https://arxiv.org/abs/2612.10953"
+    type: paper
+    location: "arXiv:2612.10953, version 1, December 2026"
+    relationship: background
+    note: >-
+      Determines the graphs F for which the list version of the star chromatic number is bounded on the
+      graphs without F, and proves the bound (f-1)^2 for such a forest with f vertices. This is 36 for
+      the tree here. The general theorem is not formalized.
+  - title: "Characterization of forbidden subgraphs for bounded star chromatic number"
+    authors:
+      - "Ilkyoo Choi"
+      - "Ringi Kim"
+      - "Boram Park"
+    id: "https://doi.org/10.1016/j.disc.2018.10.012"
+    type: paper
+    location: "Discrete Math. 342 (2019), 635-642"
+    relationship: background
+    note: >-
+      Determines the graphs F for which the star chromatic number is bounded on the graphs without F, and
+      asks the question for lists. This is not formalized.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/main/arxiv/2607.06082/Papers/arxiv_2607_06082/Colorings.lean"
+    relationship: independent
+    note: >-
+      Defines star colorings and the star chromatic number of hypergraphs, for a paper of Ozkahya and
+      Sariyerli. It has no lists and no forbidden trees.
+
+status:
+  scope: >-
+    Formalized: Theorem 1 and Corollary 2 of the paper in full, with the example that shows that six is
+    best possible. Not formalized: the general theorems of the two background papers; the remarks of the
+    paper on the acyclic choice number, on the lower bound f-1 for other graphs and on the star with three
+    leaves; its computer check, which the proof does not use. The choice of the graph Q is part of the
+    proof and not of the statement of Theorem 1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude checked the written proof, wrote the Lean definitions, statements and proofs and the
+        documentation, and ran Lean, nanoda, con-ron and lake comparator in a cloud container.
+      cost:
+        wall_time: "less than one day, 26 December 2026"
+        spend_usd: "subscription-based"
+        hardware: "cloud container with 4 CPU cores, no GPU"
+    - method: agent
+      models: ["GPT (OpenAI)", "Gemini (Google)"]
+      framework: "Codex and Gemini"
+      tool_setup: >-
+        GPT found the theorem and its first proof. Gemini reviewed the written proof and gave a shorter
+        argument for the third case, which the paper uses. The Lean proof of this case follows the
+        earlier, longer argument. Gemini also wrote its own Lean versions of the two results from their
+        text alone. They are in StarSix/Agree.lean, with proofs by Claude that they follow from the
+        theorems here.
+  spend_usd: "subscription-based"
+  notes: >-
+    The paper has a section on the use of AI tools that says who found and checked what. It begins: "I
+    designed the AI orchestration, including the instructions and verification steps used throughout the
+    research."
+
+fidelity:
+  divergences: >-
+    (1) The tree is given on the vertices 0 to 6, with the path 0, 1, 2 and the leaves 3 and 4 at 0 and 5
+    and 6 at 2. (2) The paper writes the bound as an inequality for the star choice number. The Lean
+    statement says directly that a star coloring exists for every assignment of lists with at least six
+    colors, and the star choice number is not defined. The colors may come from any type. (3) That six is
+    best possible is stated for one fixed set of five colors on the complete graph on six vertices. This
+    is the case of equal lists of five colors, so its star choice number is at least six. (4) A path on four
+    vertices is given by its three edges and the conditions that the vertices which are not consecutive
+    are different. (5) "At distance one or two" is stated as "adjacent, or with a common neighbor".
+    (6) The vertex set is any finite type, which may be empty. No other difference is known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (Anthropic)"
+    - "Gemini (Google)"
+  notes: >-
+    Claude compared the Lean statements and this description with the paper. An outside check is under way.
+
+alignment:
+  namespace: "StarSix"
+  statements:
+    - source: "Theorem 1"
+      lean: "StarSix.theorem_one"
+      module: "Solution"
+      status: "proved"
+      note: "The same statement, with distance one or two written out."
+    - source: "Corollary 2, the bound"
+      lean: "StarSix.corollary_two"
+      module: "Solution"
+      status: "proved"
+      note: "Stated as the existence of a star coloring from any lists of at least six colors."
+    - source: "Corollary 2, six is best possible"
+      lean: "StarSix.corollary_two_sharp"
+      module: "Solution"
+      status: "proved"
+      note: "Stated for the complete graph on six vertices and five colors."
+
+acknowledgements: >-
+  Lean 4 and Mathlib. No code was taken from the related formalization. The script
+  scripts/verify-comparator.sh comes from the Palomar template.

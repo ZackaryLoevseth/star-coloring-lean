@@ -1,6 +1,10 @@
-import StarSix.Cases
+module
+
+public import StarSix.Cases
 
 /-! # The main theorem -/
+
+@[expose] public section
 
 namespace StarSix
 open Finset Classical
@@ -211,7 +215,3 @@ theorem six_sharp : tree.Free (⊤ : SimpleGraph (Fin 6)) ∧
     simp at this
 
 end StarSix
-
-#print axioms StarSix.auxiliary_graph
-#print axioms StarSix.star_list_coloring
-#print axioms StarSix.six_sharp

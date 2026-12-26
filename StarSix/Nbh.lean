@@ -1,6 +1,10 @@
-import StarSix.Defs
+module
+
+public import StarSix.Defs
 
 /-! # Neighborhoods in a graph without the tree -/
+
+@[expose] public section
 
 namespace StarSix
 open Finset Classical

@@ -1,6 +1,10 @@
-import StarSix.Nbh
+module
+
+public import StarSix.Nbh
 
 /-! # The auxiliary graph and the greedy coloring -/
+
+@[expose] public section
 
 namespace StarSix
 open Finset Classical

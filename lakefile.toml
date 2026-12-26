@@ -1,9 +1,8 @@
 name = "StarColoringSevenVertexTree"
-version = "0.1.0"
+version = "0.2.0"
 keywords = ["math"]
-defaultTargets = ["StarSix"]
+defaultTargets = ["StarSix", "Challenge", "Solution"]
 
-allowNonModules = true # these files use plain `import`; keeps the build log short
 
 [[require]]
 name = "mathlib"
@@ -12,3 +11,9 @@ rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "StarSix"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

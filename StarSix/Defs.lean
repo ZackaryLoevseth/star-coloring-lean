@@ -1,12 +1,14 @@
-import Mathlib.Combinatorics.SimpleGraph.Copy
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Combinatorics.Enumerative.DoubleCounting
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Tauto
-import Mathlib.Tactic.FinCases
-import Mathlib.Data.Fin.VecNotation
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Copy
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Combinatorics.Enumerative.DoubleCounting
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Tactic.Tauto
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Data.Fin.VecNotation
 
 /-!
 # Star coloring from lists of six colors: definitions
@@ -15,9 +17,11 @@ import Mathlib.Data.Fin.VecNotation
 `3, 4` at `0` and `5, 6` at `2`.
 -/
 
+@[expose] public section
+
 namespace StarSix
 
-/-- The seven-vertex tree. -/
+/-- The tree with seven vertices: the path `0 - 1 - 2` with two further leaves `3, 4` at `0` and `5, 6` at `2`. -/
 def tree : SimpleGraph (Fin 7) :=
   SimpleGraph.fromEdgeSet {s(0, 1), s(1, 2), s(0, 3), s(0, 4), s(2, 5), s(2, 6)}
 

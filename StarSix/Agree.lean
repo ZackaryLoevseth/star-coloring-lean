@@ -1,11 +1,16 @@
-import StarSix.Main
-import Mathlib.Order.Lattice.Nat
+module
+
+public import StarSix.Main
+public import Mathlib.Order.Lattice.Nat
 
 /-! # Comparison with a second translation of the statements
 
 Everything in the namespace `Outside` down to the first `end Outside` was written by Google's
-Gemini from the text of the results alone. Only the import line was changed.
+Gemini from the text of the results alone. Only the lines above and below this comment, which
+make the file a module and import Mathlib, were changed.
 -/
+
+@[expose] public section
 
 namespace Outside
 
@@ -189,6 +194,3 @@ theorem theorem_2 : Theorem_2 := by
     simp at this
 
 end Outside
-
-#print axioms Outside.theorem_1
-#print axioms Outside.theorem_2
